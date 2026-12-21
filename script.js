@@ -26,7 +26,7 @@ const english = {
   pathTech: "Technology",
   stat1: "professional roles",
   stat2: "own products in development",
-  stat3: "technologies in my projects",
+  stat3: "technologies and tools",
   stat4: "start of my career",
   strength1Title: "Listening and communication",
   strength1Text: "I answered questions and promoted mobile plans by phone, explaining options and helping customers understand them.",
@@ -69,13 +69,35 @@ const english = {
   rolexText: "I implemented solutions and provided technology support; I developed a mobile app with geolocation for attendance tracking.",
   soltecDate: "Mar — Sep 2026",
   soltecRole: "Programmer and support analyst",
-  soltecText: "Web development with PHP and Laravel, user support, and database work. I applied Python and Playwright to automation and supported electronic invoicing testing.",
+  soltecText: "Desktop apps in C# and .NET 8 (Windows Forms, WebView2) and web systems with PHP and Laravel on SQL Server. User support, automation with Python and Playwright, and electronic invoicing testing.",
+  gerenciaDate: "Oct 2026 — Present",
+  gerenciaRole: "Records Assistant · systems and support duties",
+  gerenciaText: "I manage Active Directory (accounts, group policies, and access), automated its monitoring with Slack alerts, and I'm implementing the biometric attendance system and an automated WhatsApp notification process.",
+  nowChip: "Current",
+  nowLabel: "Right now · Gerencia SAC",
+  nowTitle: "I manage Active Directory and automated its monitoring.",
+  nowText: "Directory changes and suspicious sign-ins reach Slack instantly. Before, logs were reviewed by hand.",
+  feed1: "Suspicious sign-in detected",
+  feed2: "Directory group changed",
+  feed3: "Alert sent to Slack",
+  statusLive: "In use",
+  adKind: "Automation · Gerencia SAC",
+  adTitle: "Active Directory monitoring",
+  adText: "Detects directory changes and suspicious sign-ins and posts them to Slack right away. It replaced manual event log reviews with alerts that can be acted on immediately.",
+  adFocus: "Security · access · real-time alerts",
+  slack1: "Repeated failed sign-ins on an account",
+  slack2: "A group membership was changed",
+  slack3: "New user account created",
+  bioTitle: "Biometric attendance system",
+  bioType: "Clock-ins, validations, and reports for the HR team at Gerencia SAC.",
+  waTitle: "Automated WhatsApp notifications",
+  waType: "An automated process I own end to end at Gerencia SAC.",
   nextTitle: "The next chapter?",
   nextText: "It could be written with your team.",
   nextCta: "Let's talk",
   projectsEyebrow: "Own projects",
   projectsTitle: "Products that <em>keep growing.</em>",
-  projectsIntro: "I show each project's goal and current status. Both are still in development.",
+  projectsIntro: "Automations already running at work and my own products still in development. I show the real status of each one.",
   statusBuilding: "In development",
   joseKind: "Customer support center system",
   joseText: "I'm building José to organize requests and tickets with full traceability. I'm also adding chat and real-time updates.",
@@ -119,8 +141,8 @@ const english = {
 };
 
 const roles = {
-  es: ["desarrollo web", "soporte técnico", "QA y automatización", "atención al cliente", "prevención de fraude"],
-  en: ["web development", "technical support", "QA & automation", "customer service", "fraud prevention"]
+  es: ["desarrollo web", "soporte técnico", "Active Directory", "C# y .NET", "QA y automatización", "atención al cliente", "prevención de fraude"],
+  en: ["web development", "technical support", "Active Directory", "C# & .NET", "QA & automation", "customer service", "fraud prevention"]
 };
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -200,13 +222,15 @@ const TECH = {
   sqlite: ["SQLite", "sqlite.svg"], sqlserver: ["SQL Server", "microsoftsqlserver.svg"], python: ["Python", "python.svg"],
   playwright: ["Playwright", "playwright.svg"], phpunit: ["PHPUnit", "phpunit.svg"], docker: ["Docker", "docker.svg"],
   compose: ["Docker Compose", "compose.png"], githubactions: ["GitHub Actions", "githubactions.svg"], git: ["Git", "git.svg"],
-  composer: ["Composer", "composer.svg"], npm: ["npm", "npm.svg"], chromium: ["Chromium", "chromium.png"], blade: ["Blade", null]
+  composer: ["Composer", "composer.svg"], npm: ["npm", "npm.svg"], chromium: ["Chromium", "chromium.png"], blade: ["Blade", null, "B"],
+  csharp: ["C#", "csharp.svg"], dotnet: [".NET 8", "dotnet.svg"], slack: ["Slack", "slack.svg"], windows: ["Windows Server", "windows.svg"],
+  ad: ["Active Directory", null, "AD"], winforms: ["Windows Forms", null, "WF"], webview2: ["WebView2", null, "WV"]
 };
 function techChip(key) {
-  const [name, file] = TECH[key];
+  const [name, file, glyph] = TECH[key];
   const li = document.createElement("li");
   li.className = "tech-chip";
-  li.innerHTML = `<span class="logo">${file ? `<img src="assets/tech/${file}" alt="" width="20" height="20" loading="lazy">` : "<b>B</b>"}</span><span></span>`;
+  li.innerHTML = `<span class="logo">${file ? `<img src="assets/tech/${file}" alt="" width="20" height="20" loading="lazy">` : `<b>${glyph}</b>`}</span><span></span>`;
   li.lastChild.textContent = name;
   return li;
 }
@@ -218,16 +242,16 @@ function fillMarquee(id, keys) {
   clone.setAttribute("aria-hidden", "true");
   track.after(clone);
 }
-fillMarquee("marqueeA", ["php", "laravel", "blade", "javascript", "vite", "tailwind", "css", "axios", "echo", "reverb", "pusher", "git"]);
-fillMarquee("marqueeB", ["mariadb", "mysql", "sqlite", "sqlserver", "python", "playwright", "phpunit", "docker", "compose", "githubactions", "chromium", "composer", "npm"]);
+fillMarquee("marqueeA", ["csharp", "dotnet", "winforms", "webview2", "php", "laravel", "blade", "javascript", "vite", "tailwind", "css", "axios", "echo", "reverb", "pusher", "git"]);
+fillMarquee("marqueeB", ["ad", "windows", "slack", "sqlserver", "mariadb", "mysql", "sqlite", "python", "playwright", "phpunit", "docker", "compose", "githubactions", "chromium", "composer", "npm"]);
 
 document.querySelectorAll(".logo-row").forEach((row) => {
   row.dataset.logos.split(",").forEach((key) => {
-    const [name, file] = TECH[key];
+    const [name, file, glyph] = TECH[key];
     const li = document.createElement("li");
     li.dataset.name = name;
     if (key === "phpunit") li.dataset.wide = "";
-    li.innerHTML = `<img src="assets/tech/${file}" alt="${name}" loading="lazy">`;
+    li.innerHTML = file ? `<img src="assets/tech/${file}" alt="${name}" loading="lazy">` : `<b class="logo-glyph" role="img" aria-label="${name}">${glyph}</b>`;
     row.appendChild(li);
   });
 });

@@ -17,6 +17,11 @@ Revisión: 7 de octubre de 2026. Se compararon los SVG locales con los archivos 
 | Microsoft SQL Server | `microsoftsqlserver.svg` | [Devicon: SQL Server original](https://github.com/devicons/devicon/blob/master/icons/microsoftsqlserver/microsoftsqlserver-original.svg) |
 | Pruebas de facturación electrónica | `invoice-check.svg` | Ilustración propia de un comprobante con marca de verificación; no representa una marca comercial |
 | Chromium | `chromium.png` | [Icono del código fuente de Chromium](https://github.com/chromium/chromium/blob/main/chrome/app/theme/default_100_percent/chromium/product_logo_32.png) |
+| C# | `csharp.svg` | [Devicon](https://github.com/devicons/devicon/blob/master/icons/csharp/csharp-original.svg) |
+| .NET | `dotnet.svg` | [Devicon](https://github.com/devicons/devicon/blob/master/icons/dotnetcore/dotnetcore-original.svg) |
+| Slack | `slack.svg` | [Devicon](https://github.com/devicons/devicon/blob/master/icons/slack/slack-original.svg) |
+| Windows Server | `windows.svg` | [Devicon](https://github.com/devicons/devicon/blob/master/icons/windows11/windows11-original.svg) |
+| Active Directory, Windows Forms y WebView2 | iniciales AD, WF y WV | Etiquetas neutrales sin logotipo |
 | Blade | inicial B | Etiqueta neutral: no se atribuye a una marca independiente sin una fuente verificable |
 
 Las cifras de versión (PHP 8.3+, Laravel 13, Vite 7, Tailwind CSS 4 y PHPUnit 12) provienen de la información proporcionada para los proyectos, no del icono.
