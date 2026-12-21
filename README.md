@@ -33,3 +33,9 @@ python build_cv_pdf.py
 ```
 
 La fuente Inter (licencia SIL OFL, ver `assets/fonts/Inter-LICENSE.txt`) se incluye en `assets/fonts`, así que el PDF se ve igual en cualquier sistema.
+
+Los logos del PDF están en `assets/tech/png`: son copias en PNG de los SVG de `assets/tech` (mismas fuentes y licencias).
+
+## Concepto visual
+
+El CV es una conversación: cada sección empieza con la pregunta de un reclutador en una burbuja de chat. La paleta usa índigo (`#1e1b4b`), coral (`#d33f57`) para clientes y operación, verde azulado (`#0e7c70`) para tecnología y calidad, y amarillo (`#ffc857`) como acento. La web y el PDF comparten esta identidad, las cifras destacadas y el gráfico de trayectoria 2016 — 2026.

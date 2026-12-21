@@ -26,18 +26,19 @@ W, H = A4
 M = 34  # margen lateral
 
 # Paleta (misma identidad que el portafolio web)
-INK = colors.HexColor("#182832")
-INK_2 = colors.HexColor("#2B3E48")
-MUTED = colors.HexColor("#5C6B73")
-LINE = colors.HexColor("#DCE1DF")
-ACCENT = colors.HexColor("#A85635")
-ACCENT_LIGHT = colors.HexColor("#E3A383")
-ACCENT_SOFT = colors.HexColor("#F4E7DE")
-TECH = colors.HexColor("#1F5E66")
-TECH_SOFT = colors.HexColor("#E2EEEE")
-PAPER = colors.HexColor("#F7F6F2")
-SIDE_TEXT = colors.HexColor("#E8ECEA")
-SIDE_MUTED = colors.HexColor("#9DADB3")
+INK = colors.HexColor("#1E1B4B")
+INK_2 = colors.HexColor("#34355A")
+MUTED = colors.HexColor("#5E6078")
+LINE = colors.HexColor("#E0DFEC")
+ACCENT = colors.HexColor("#D33F57")
+ACCENT_LIGHT = colors.HexColor("#FF8FA0")
+ACCENT_SOFT = colors.HexColor("#FDE7EA")
+TECH = colors.HexColor("#0E7C70")
+TECH_SOFT = colors.HexColor("#DDF3EF")
+SUN = colors.HexColor("#FFC857")
+PAPER = colors.HexColor("#F6F5FB")
+SIDE_TEXT = colors.HexColor("#E9E8F7")
+SIDE_MUTED = colors.HexColor("#ABA8D2")
 WHITE = colors.white
 
 EMAIL = "dprincipe.q@gmail.com"
@@ -95,7 +96,41 @@ def label(c, s, x, y, color=ACCENT, size=7.2):
     text(c, s.upper(), x, y, "Inter-Bold", size, color, spacing=1.1)
 
 
+QUESTIONS = {
+    "Perfil": "¿Quién eres?",
+    "Trayectoria 2016 — 2026": "¿Cómo ha sido tu recorrido?",
+    "Experiencia": "¿Dónde has trabajado?",
+    "Fortalezas demostradas": "¿Qué te hace diferente?",
+    "Mi stack tecnológico": "¿Con qué tecnologías trabajas?",
+    "Proyectos propios": "¿Qué estás construyendo?",
+    "Otros trabajos y práctica": "¿Qué más has hecho?",
+    "Cómo trabajo": "¿Cómo trabajas?",
+}
+
+
+def bubble(c, q, x, y, fill=INK):
+    """Burbuja de chat con la pregunta del reclutador. Devuelve su ancho."""
+    size = 7.6
+    w = width_of(q, "Inter-Bold", size) + 16
+    h = 15
+    c.setFillColor(fill)
+    c.roundRect(x, y - 4, w, h, 6, stroke=0, fill=1)
+    c.rect(x, y - 4, 6, 6, stroke=0, fill=1)  # esquina de la "cola"
+    p = c.beginPath()
+    p.moveTo(x, y - 4)
+    p.lineTo(x - 3, y - 7)
+    p.lineTo(x + 6, y - 4)
+    p.close()
+    c.drawPath(p, stroke=0, fill=1)
+    text(c, q, x + 8, y, "Inter-Bold", size, WHITE)
+    return w
+
+
 def section(c, s, x, y, width, color=ACCENT, line=LINE):
+    q = QUESTIONS.get(s)
+    if q:
+        bw = bubble(c, q, x + 3, y)
+        x, width = x + bw + 12, width - bw - 12
     label(c, s, x, y, color)
     tw = width_of(s.upper(), "Inter-Bold", 7.2, 1.1)
     c.setStrokeColor(line)
@@ -192,7 +227,7 @@ def hero(c):
     c.setFillColor(ACCENT_LIGHT)
     c.circle(cx - r - 22, cy + 6, 2.6, stroke=0, fill=1)
     c.circle(cx + 30, cy - r - 44 + 2, 2.2, stroke=0, fill=1)
-    c.setFillColor(colors.HexColor("#6FB3B8"))
+    c.setFillColor(SUN)
     c.circle(cx + r + 68 - 6, cy + 30, 2.4, stroke=0, fill=1)
     c.restoreState()
 
@@ -216,6 +251,17 @@ def hero(c):
     c.circle(bx + 10, by + 8.5, 2.6, stroke=0, fill=1)
     text(c, "ABIERTA A OPORTUNIDADES", bx + 17, by + 5.8, "Inter-Bold", 6.2, INK, spacing=.3)
 
+    # Burbuja de saludo sobre la foto
+    hw = width_of("¡Hola! Soy Leidy Diana", "Inter-Bold", 7.6) + 40
+    hx, hy = cx - r - 40, cy + r - 16
+    c.setFillColor(WHITE)
+    c.roundRect(hx, hy, hw, 19, 8, stroke=0, fill=1)
+    c.rect(hx, hy, 8, 8, stroke=0, fill=1)
+    text(c, "¡Hola! Soy Leidy Diana", hx + 9, hy + 6.4, "Inter-Bold", 7.6, INK)
+    for i, col in enumerate((ACCENT, TECH, SUN)):
+        c.setFillColor(col)
+        c.circle(hx + hw - 22 + i * 6.5, hy + 9.5, 2.2, stroke=0, fill=1)
+
     # Textos
     x = M
     label(c, "Currículum vitae  ·  Trujillo, Perú", x, top - 44, ACCENT_LIGHT, 7)
@@ -231,7 +277,7 @@ def hero(c):
     items = [(PHONE, WHATSAPP), (EMAIL, f"mailto:{EMAIL}"), ("LinkedIn", LINKEDIN), ("GitHub", GITHUB)]
     cx_ = x
     for s, url in items:
-        w = chip(c, s, cx_, y, fill=colors.HexColor("#24394344"), stroke=colors.HexColor("#3E5560"),
+        w = chip(c, s, cx_, y, fill=colors.HexColor("#2C2862"), stroke=colors.HexColor("#47428A"),
                  color=WHITE, size=7.4, h=16)
         link_area(c, url, cx_, y, w, 16)
         cx_ += w + 6
@@ -549,7 +595,7 @@ def cta(c, y):
          S(fontSize=8.4, leading=12, textColor=SIDE_TEXT), M + 20, y - 40, 250)
     rx = W - M - 20
     for i, (s, url, col) in enumerate([(EMAIL, f"mailto:{EMAIL}", WHITE), (PHONE, WHATSAPP, WHITE),
-                                       ("LinkedIn ↗   GitHub ↗", None, ACCENT_LIGHT)]):
+                                       ("LinkedIn ↗   GitHub ↗", None, SUN)]):
         yy = y - 26 - i * 14
         text(c, s, rx, yy, "Inter-SemiBold", 8.6, col, "right")
         if url:
