@@ -20,7 +20,7 @@ const english = {
   aboutEyebrow: "About me",
   aboutTitle: "One thread runs through my career: <em>solving problems.</em>",
   statementLabel: "From customer to code",
-  statementText: "I started in telephone sales and customer service. I later worked in operations, fraud monitoring, and support, bringing that perspective into software development and quality.",
+  statementText: "I started in telephone sales and customer service. I later worked in operations, fraud monitoring, and support, bringing that perspective into software development, quality, server administration, and security.",
   pathPeople: "People",
   pathProcess: "Processes",
   pathTech: "Technology",
@@ -33,7 +33,7 @@ const english = {
   strength2Title: "Thoughtful follow-up",
   strength2Text: "I verified sales and requests, reported signs of fraud, and escalated incidents to protect the customer experience.",
   strength3Title: "Technical understanding",
-  strength3Text: "I combine support, development, and QA to understand both people and the systems they use.",
+  strength3Text: "I combine support, development, and security to understand both people and the systems they use.",
   qaLabel: "QA & automation",
   qaTitle: "Testing is building too.",
   qa1: "Electronic invoicing testing at SOLTECJS",
@@ -72,22 +72,25 @@ const english = {
   soltecText: "Desktop apps in C# and .NET 8 (Windows Forms, WebView2) and web systems with PHP and Laravel on SQL Server. User support, automation with Python and Playwright, and electronic invoicing testing.",
   gerenciaDate: "Oct 2026 — Present",
   gerenciaRole: "Records Assistant · systems and support duties",
-  gerenciaText: "I manage Active Directory (accounts, group policies, and access), automated its monitoring with Slack alerts, and I'm implementing the biometric attendance system and an automated WhatsApp notification process.",
+  gerenciaText: "I manage Active Directory (accounts, policies, and access) and the Ubuntu server with Tomcat that runs the Java app I program. I implemented Wazuh and Slack alerts, plus biometric attendance and WhatsApp notifications.",
   nowChip: "Current",
   nowLabel: "Right now · Gerencia SAC",
-  nowTitle: "I manage Active Directory and automated its monitoring.",
-  nowText: "Directory changes and suspicious sign-ins reach Slack instantly. Before, logs were reviewed by hand.",
+  nowTitle: "I manage Active Directory and monitor security with Wazuh.",
+  nowText: "I implemented Wazuh and automated Slack alerts: directory changes and suspicious sign-ins show up instantly. Before, logs were reviewed by hand.",
+  feed4: "Security event logged in Wazuh",
   feed1: "Suspicious sign-in detected",
   feed2: "Directory group changed",
   feed3: "Alert sent to Slack",
   statusLive: "In use",
   adKind: "Automation · Gerencia SAC",
-  adTitle: "Active Directory monitoring",
-  adText: "Detects directory changes and suspicious sign-ins and posts them to Slack right away. It replaced manual event log reviews with alerts that can be acted on immediately.",
+  adTitle: "Security monitoring: Wazuh and Active Directory",
+  adText: "I implemented Wazuh and an automation that detects directory changes and suspicious sign-ins and posts them to Slack right away. It replaced manual event log reviews with alerts that can be acted on immediately.",
   adFocus: "Security · access · real-time alerts",
   slack1: "Repeated failed sign-ins on an account",
   slack2: "A group membership was changed",
   slack3: "New user account created",
+  javaTitle: "Java application on Apache Tomcat and Ubuntu",
+  javaType: "Java development and administration of the Ubuntu server: restarts and Tomcat service startup at Gerencia SAC.",
   bioTitle: "Biometric attendance system",
   bioType: "Clock-ins, validations, and reports for the HR team at Gerencia SAC.",
   waTitle: "Automated WhatsApp notifications",
@@ -137,12 +140,12 @@ const english = {
   viewChannel: "View channel",
   contactEyebrow: "Contact",
   contactTitle: "Let's talk?",
-  contactText: "I'm interested in prospecting, customer service, support, and digital projects. If my profile fits your team, I'd be glad to have a conversation."
+  contactText: "I want to grow in cybersecurity, server administration, and IT support, while keeping up with development. If my profile fits your team, I'd be glad to have a conversation."
 };
 
 const roles = {
-  es: ["desarrollo web", "soporte técnico", "Active Directory", "C# y .NET", "QA y automatización", "atención al cliente", "prevención de fraude"],
-  en: ["web development", "technical support", "Active Directory", "C# & .NET", "QA & automation", "customer service", "fraud prevention"]
+  es: ["ciberseguridad", "seguridad con Wazuh", "servidores Ubuntu", "desarrollo web", "soporte técnico", "Active Directory", "Java y Tomcat", "C# y .NET", "QA y automatización", "atención al cliente", "prevención de fraude"],
+  en: ["cybersecurity", "security with Wazuh", "Ubuntu servers", "web development", "technical support", "Active Directory", "Java & Tomcat", "C# & .NET", "QA & automation", "customer service", "fraud prevention"]
 };
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -224,7 +227,8 @@ const TECH = {
   compose: ["Docker Compose", "compose.png"], githubactions: ["GitHub Actions", "githubactions.svg"], git: ["Git", "git.svg"],
   composer: ["Composer", "composer.svg"], npm: ["npm", "npm.svg"], chromium: ["Chromium", "chromium.png"], blade: ["Blade", null, "B"],
   csharp: ["C#", "csharp.svg"], dotnet: [".NET 8", "dotnet.svg"], slack: ["Slack", "slack.svg"], windows: ["Windows Server", "windows.svg"],
-  ad: ["Active Directory", null, "AD"], winforms: ["Windows Forms", null, "WF"], webview2: ["WebView2", null, "WV"]
+  ad: ["Active Directory", null, "AD"], wazuh: ["Wazuh", null, "WZ"],
+  java: ["Java", "java.svg"], tomcat: ["Apache Tomcat", "tomcat.svg"], ubuntu: ["Ubuntu Server", "ubuntu.svg"], winforms: ["Windows Forms", null, "WF"], webview2: ["WebView2", null, "WV"]
 };
 function techChip(key) {
   const [name, file, glyph] = TECH[key];
@@ -242,8 +246,8 @@ function fillMarquee(id, keys) {
   clone.setAttribute("aria-hidden", "true");
   track.after(clone);
 }
-fillMarquee("marqueeA", ["csharp", "dotnet", "winforms", "webview2", "php", "laravel", "blade", "javascript", "vite", "tailwind", "css", "axios", "echo", "reverb", "pusher", "git"]);
-fillMarquee("marqueeB", ["ad", "windows", "slack", "sqlserver", "mariadb", "mysql", "sqlite", "python", "playwright", "phpunit", "docker", "compose", "githubactions", "chromium", "composer", "npm"]);
+fillMarquee("marqueeA", ["java", "tomcat", "csharp", "dotnet", "winforms", "webview2", "php", "laravel", "blade", "javascript", "vite", "tailwind", "css", "axios", "echo", "reverb", "pusher", "git"]);
+fillMarquee("marqueeB", ["wazuh", "ubuntu", "ad", "windows", "slack", "sqlserver", "mariadb", "mysql", "sqlite", "python", "playwright", "phpunit", "docker", "compose", "githubactions", "chromium", "composer", "npm"]);
 
 document.querySelectorAll(".logo-row").forEach((row) => {
   row.dataset.logos.split(",").forEach((key) => {
