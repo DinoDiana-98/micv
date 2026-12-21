@@ -290,6 +290,33 @@ main, .footer { position: relative; z-index: 1; }
 .stat-num { font: 700 clamp(2.6rem, 4.4vw, 3.6rem)/1 var(--display); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
 .card-stat span { color: var(--muted); font-size: .88rem; font-weight: 500; line-height: 1.35; }
 .card-strength { grid-column: span 2; }
+.card-now { grid-column: span 6; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; align-items: center; background: linear-gradient(120deg, rgb(198 244 50 / 9%), rgb(255 255 255 / 3%) 45%, rgb(61 224 208 / 8%)); }
+.card-now .card-label { display: inline-flex; align-items: center; gap: 8px; }
+.card-now h3 { margin: 10px 0 10px; font-size: clamp(1.4rem, 2.4vw, 2rem); line-height: 1.15; }
+.card-now .now-copy > p:last-child { margin: 0; color: var(--muted); }
+.now-feed { display: grid; gap: 10px; }
+.feed-item { display: flex; align-items: center; gap: 12px; margin: 0; padding: 12px 16px; border: 1px solid var(--border); border-radius: 14px; background: rgb(7 9 15 / 55%); font-family: var(--mono); font-size: .8rem; color: var(--text); opacity: 0; transform: translateX(16px); transition: opacity .6s var(--ease), transform .6s var(--ease); }
+.card-now.is-in .feed-item { opacity: 1; transform: none; }
+.card-now.is-in .feed-item:nth-child(2) { transition-delay: .35s; }
+.card-now.is-in .feed-item:nth-child(3) { transition-delay: .7s; }
+.feed-dot { width: 9px; height: 9px; flex: 0 0 9px; border-radius: 50%; }
+.feed-dot.warn { background: #ff8a65; box-shadow: 0 0 12px #ff8a65; }
+.feed-dot.info { background: var(--violet); box-shadow: 0 0 12px var(--violet); }
+.feed-dot.ok { background: var(--lime); box-shadow: 0 0 12px var(--lime); }
+.now-chip { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; padding: 2px 9px; border-radius: 99px; background: rgb(198 244 50 / 14%); color: var(--lime); font-size: .7rem; vertical-align: middle; }
+.job-now { border-color: rgb(198 244 50 / 35%) !important; box-shadow: 0 0 0 1px rgb(198 244 50 / 12%), 0 30px 60px -30px rgb(198 244 50 / 35%); }
+.badge-done { background: rgb(61 224 208 / 14%) !important; color: var(--cyan) !important; }
+.badge-done .pulse { background: var(--cyan) !important; }
+.logo-glyph { font-family: var(--mono); font-size: .72rem; font-weight: 800; color: #1a1f33; }
+.slack-feed { display: grid; gap: 14px; padding: 18px; }
+.slack-msg { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
+.slack-msg .bot { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, var(--violet), var(--cyan)); color: var(--bg); font-family: var(--mono); font-size: .7rem; font-weight: 800; }
+.slack-msg p { margin: 0; font-size: .82rem; }
+.slack-msg small { color: var(--muted); font-size: .7rem; margin-left: 4px; }
+.slack-msg .alert { margin-top: 4px; padding: 7px 10px; border-left: 3px solid; border-radius: 6px; background: rgb(255 255 255 / 4%); color: #c9cde0; font-size: .78rem; }
+.alert.warn { border-color: #ff8a65; }
+.alert.info { border-color: var(--violet); }
+.alert.ok { border-color: var(--lime); }
 .icon-bubble { display: grid; place-items: center; width: 46px; height: 46px; margin-bottom: 22px; border-radius: 14px; font: 700 .95rem var(--mono); }
 .icon-bubble.violet { background: rgb(139 124 255 / 16%); color: var(--violet); }
 .icon-bubble.mixed { background: rgb(61 224 208 / 14%); color: var(--cyan); }
@@ -456,7 +483,7 @@ main, .footer { position: relative; z-index: 1; }
   .bento { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .card-statement { grid-column: span 4; grid-row: auto; min-height: 0; }
   .card-stat { grid-column: span 1; }
-  .card-strength { grid-column: span 4; }
+  .card-strength, .card-now { grid-column: span 4; }
   .card-qa, .card-focus { grid-column: span 2; }
   .float-a, .float-b { right: -10px; }
 }
@@ -469,7 +496,8 @@ main, .footer { position: relative; z-index: 1; }
   .project { grid-template-columns: 1fr; position: relative; top: auto !important; }
   .mock { transform: none; }
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .card-statement, .card-strength, .card-qa, .card-focus { grid-column: span 2; }
+  .card-statement, .card-strength, .card-qa, .card-focus, .card-now { grid-column: span 2; }
+  .card-now { grid-template-columns: minmax(0, 1fr); }
   .card-stat { grid-column: span 1; min-height: 140px; }
 }
 @media (max-width: 560px) {

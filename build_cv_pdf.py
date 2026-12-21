@@ -178,9 +178,13 @@ def ym(y, m):
 
 EXPERIENCE = {
     "tech": [
+        ("OCT 2026 — ACTUALIDAD", ym(2026, 10), ym(2027, 1), "Hoy",
+         "Asistente de Archivo · funciones de sistemas y soporte", "Gerencia SAC",
+         "Administro el Active Directory y automaticé su monitoreo con alertas a Slack. Implemento la "
+         "asistencia por biometría y notificaciones automáticas de WhatsApp."),
         ("MAR — SEP 2026", ym(2026, 3), ym(2026, 10), "SOLTECJS", "Programadora y analista de soporte", "SOLTECJS",
-         "Desarrollo web con PHP y Laravel, soporte a usuarios y bases de datos. Pruebas de facturación "
-         "electrónica y automatización con Python y Playwright."),
+         "Apps de escritorio en C# y .NET 8 y sistemas web con PHP y Laravel sobre SQL Server. Soporte, "
+         "automatización con Python y Playwright y pruebas de facturación electrónica."),
         ("NOV 2023 — ENE 2025", ym(2023, 11), ym(2025, 2), "Rolex", "Desarrolladora de software y soporte tecnológico",
          "Rolex Constructores SAC",
          "Implementé soluciones, brindé soporte tecnológico y desarrollé una app móvil con geolocalización "
@@ -285,8 +289,8 @@ def hero(c):
 
 
 def stats(c, y_top):
-    items = [("7", "experiencias", "profesionales"), ("2", "productos propios", "en desarrollo"),
-             ("25", "tecnologías", "en mis proyectos"), ("2016", "inicio de mi", "trayectoria")]
+    items = [("8", "experiencias", "profesionales"), ("2", "productos propios", "en desarrollo"),
+             ("32", "tecnologías", "y herramientas"), ("2016", "inicio de mi", "trayectoria")]
     gap = 8
     w = (W - 2 * M - 3 * gap) / 4
     h = 50
@@ -311,9 +315,9 @@ def stats(c, y_top):
 def profile(c, y):
     section(c, "Perfil", M, y, W - 2 * M)
     h = para(c, "Uno <b>la mirada de cliente y la técnica</b>: empecé en televentas, atención y prevención de fraude, "
-                "y hoy trabajo en <b>desarrollo web, soporte a usuarios y calidad de software</b> con PHP, Laravel, "
-                "bases de datos, Python y Playwright. Me interesa aportar en prospección y seguimiento de servicios "
-                "tecnológicos, combinando escucha, orden y criterio técnico.",
+                "y hoy trabajo en <b>sistemas, soporte y desarrollo</b>: administro Active Directory y automaticé su "
+                "monitoreo con alertas a Slack. Desarrollo en C# y .NET 8, PHP y Laravel con SQL Server, y aplico "
+                "Python y Playwright en automatización y pruebas. Combino escucha, orden y criterio técnico.",
              S(fontSize=8.9, leading=13), M, y - 9, W - 2 * M)
     return y - 9 - h - 16
 
@@ -354,8 +358,12 @@ def timeline(c, y):
             fw = width_of(short, "Inter-Bold", 6.4)
             if fw + 8 < bw:
                 text(c, short, bx + bw / 2, ly + lane_h / 2 - 2.3, "Inter-Bold", 6.4, WHITE, "center")
+            elif short == "SOLTECJS":  # a la izquierda, para dejar sitio a "Hoy"
+                text(c, short, bx + bw - 1, ly + lane_h - 4.5, "Inter-Bold", 6, col, "right")
+            elif short == "Hoy":
+                text(c, short, bx + 1, ly + lane_h - 4.5, "Inter-Bold", 6, col)
             else:
-                text(c, short, bx + bw / 2, ly + lane_h - 4.5 + (0 if i == 0 else 0), "Inter-Bold", 6, col, "center")
+                text(c, short, bx + bw / 2, ly + lane_h - 4.5, "Inter-Bold", 6, col, "center")
     # flecha "de la conversación al producto"
     ax0, ax1, ay = sx(2017.9), sx(2022.3), top - 2 * lane_h - 22
     return grid_bottom - 26
@@ -404,8 +412,7 @@ def page_one(c):
     y = stats(c, y)
     y = profile(c, y)
     y = timeline(c, y)
-    y = experience(c, y)
-    strengths(c, y - 4)
+    experience(c, y)
     footer(c, 1)
 
 
@@ -416,6 +423,8 @@ STACK = [
     ("Tiempo real", ACCENT, [("echo", "Echo"), ("reverb", "Reverb"), ("pusher", "Pusher.js")]),
     ("Datos", TECH, [("mariadb", "MariaDB"), ("mysql", "MySQL"), ("sqlite", "SQLite"),
                      ("microsoftsqlserver", "SQL Server")]),
+    ("Escritorio y sistemas", TECH, [("csharp", "C#"), ("dotnet", ".NET 8"), ("windows", "Windows Server"),
+                                     (None, "Active Directory"), ("slack", "Slack")]),
     ("QA, automatización y DevOps", TECH, [("python", "Python"), ("playwright", "Playwright"), ("phpunit", "PHPUnit"),
                                           ("docker", "Docker"), ("compose", "Compose"),
                                           ("githubactions", "Actions"), ("git", "Git"),
@@ -442,22 +451,28 @@ def stack(c, y):
     x = M
     row_y = y
     # Distribución: fila 1 = Desarrollo web + Tiempo real, fila 2 = Datos + QA/DevOps
-    rows = [[STACK[0], STACK[2]], [STACK[1], STACK[3]]]
+    rows = [[STACK[0], STACK[2]], [STACK[1], STACK[4]], [STACK[3]]]
     for row in rows:
         x = M
         for title, color, items in row:
-            group_w = len(items) * (tile + gap) - gap
+            # cada logo ocupa al menos el ancho de su nombre, para que no se pisen
+            steps = [max(tile, width_of(n, "Inter-Medium", 6.4) + 4) for _, n in items]
+            group_w = sum(steps) + gap * (len(items) - 1)
             c.setFillColor(color)
             c.circle(x + 2.5, row_y + 2.4, 2.5, stroke=0, fill=1)
             text(c, title, x + 9, row_y, "Inter-Bold", 7.4, INK)
             ty = row_y - 10 - tile
+            cursor = x
             for i, (key, name) in enumerate(items):
-                tx = x + i * (tile + gap)
+                tx = cursor + (steps[i] - tile) / 2
+                cursor += steps[i] + gap
                 c.setFillColor(WHITE)
                 c.setStrokeColor(LINE)
                 c.setLineWidth(.6)
                 c.roundRect(tx, ty, tile, tile, 7, stroke=1, fill=1)
-                if key == "phpunit":
+                if key is None:  # sin logotipo oficial: iniciales
+                    text(c, "AD", tx + tile / 2, ty + tile / 2 - 3.5, "Inter-Bold", 10, INK, "center")
+                elif key == "phpunit":
                     logo(c, key, tx + 3, ty + 3, tile - 6)
                 else:
                     logo(c, key, tx + 8, ty + 8, tile - 16)
@@ -548,6 +563,12 @@ def strengths(c, y):
 def other_work(c, y):
     section(c, "Otros trabajos y práctica", M, y, W - 2 * M)
     entries = [
+        ("Monitoreo de Active Directory", "Alertas a Slack ante cambios e inicios de sesión indebidos (Gerencia SAC).",
+         "En uso", None),
+        ("Asistencia por biometría", "Marcaciones, validaciones y reportes para personal (Gerencia SAC).",
+         "Experiencia aplicada", None),
+        ("Notificaciones de WhatsApp", "Proceso automático a mi cargo de punta a punta (Gerencia SAC).",
+         "Experiencia aplicada", None),
         ("Pipeline DevSecOps", "Seguridad en CI/CD con GitHub Actions, Gitleaks, Bandit y Trivy.",
          "Ver repositorio ↗", "https://github.com/DinoDiana-98/devsecops-security-pipeline"),
         ("Sitio de la Facultad de Enfermería", "Desarrollo web institucional durante mis prácticas en la UNT.",
@@ -570,8 +591,8 @@ def other_work(c, y):
         if i < len(entries):
             c.setStrokeColor(LINE)
             c.setLineWidth(.5)
-            c.line(M, yy - 8, W - M, yy - 8)
-        yy -= 20
+            c.line(M, yy - 7, W - M, yy - 7)
+        yy -= 18
     return yy - 8
 
 
@@ -609,37 +630,31 @@ def cta(c, y):
 
 
 def process(c, y):
+    """Cómo trabajo: cuatro pasos en una sola fila."""
     section(c, "Cómo trabajo", M, y, W - 2 * M)
-    steps = [
-        ("Escuchar", ACCENT, "Entiendo la necesidad real, como lo hice en televentas y atención."),
-        ("Ordenar", INK, "Verifico, priorizo y doy seguimiento, como en prevención de fraude."),
-        ("Construir", TECH, "Desarrollo soluciones web con PHP, Laravel y bases de datos."),
-        ("Comprobar", ACCENT, "Pruebo y automatizo con Python, Playwright y PHPUnit."),
-    ]
-    arrow = 14
+    steps = [("01", "Escuchar", ACCENT), ("02", "Ordenar", INK), ("03", "Construir", TECH), ("04", "Comprobar", ACCENT)]
+    arrow = 16
     w = (W - 2 * M - 3 * arrow) / 4
-    h = 76
-    top = y - 14
-    for i, (t, col, d) in enumerate(steps):
+    h = 24
+    top = y - 12
+    for i, (n, t, col) in enumerate(steps):
         x = M + i * (w + arrow)
         c.setFillColor(PAPER)
-        c.roundRect(x, top - h, w, h, 8, stroke=0, fill=1)
+        c.roundRect(x, top - h, w, h, 12, stroke=0, fill=1)
         c.setFillColor(col)
-        c.roundRect(x, top - 3, w, 3, 1.5, stroke=0, fill=1)
-        text(c, f"0{i + 1}", x + 12, top - 24, "Display", 16, col)
-        text(c, t, x + 38, top - 22, "Inter-Bold", 9, INK)
-        para(c, d, S(fontSize=7.5, leading=10.4, textColor=MUTED), x + 12, top - 33, w - 22)
+        c.circle(x + 13, top - h / 2, 8, stroke=0, fill=1)
+        text(c, n, x + 13, top - h / 2 - 2.6, "Inter-Bold", 7, WHITE, "center")
+        text(c, t, x + 27, top - h / 2 - 3, "Inter-Bold", 8.6, INK)
         if i < len(steps) - 1:
-            ax = x + w + 3
-            ay = top - h / 2
+            ax, ay = x + w + 4, top - h / 2
             c.setFillColor(ACCENT_LIGHT)
-            p = c.beginPath()
-            p.moveTo(ax, ay + 6)
-            p.lineTo(ax + arrow - 6, ay)
-            p.lineTo(ax, ay - 6)
-            p.close()
-            c.drawPath(p, stroke=0, fill=1)
-    return top - h - 24
+            pth = c.beginPath()
+            pth.moveTo(ax, ay + 5)
+            pth.lineTo(ax + arrow - 8, ay)
+            pth.lineTo(ax, ay - 5)
+            pth.close()
+            c.drawPath(pth, stroke=0, fill=1)
+    return top - h - 18
 
 
 def page_two(c):

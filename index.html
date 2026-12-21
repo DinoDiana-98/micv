@@ -11,8 +11,8 @@
   <link rel="preload" href="assets/fonts/web/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/web/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="img1.jpeg" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=20261221-noche">
-  <script src="script.js?v=20261221-noche" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261221-gerencia">
+  <script src="script.js?v=20261221-gerencia" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Saltar al contenido</a>
@@ -97,7 +97,7 @@
       <div class="bento">
         <article class="card glow card-statement" data-reveal>
           <p class="card-label" data-i18n="statementLabel">Del cliente al código</p>
-          <p class="statement" data-i18n="statementText">Empecé en televentas y atención. Después trabajé en operaciones, monitoreo de fraude y soporte, y llevé esa mirada al desarrollo y la calidad de software.</p>
+          <p class="statement" data-i18n="statementText">Empecé en televentas y atención. Después trabajé en operaciones, monitoreo de fraude y soporte, y llevé esa mirada al desarrollo, la calidad de software y la administración de sistemas.</p>
           <div class="path-viz" aria-hidden="true">
             <span class="path-node violet" data-i18n="pathPeople">Personas</span>
             <span class="path-line"></span>
@@ -107,10 +107,23 @@
           </div>
         </article>
 
-        <article class="card glow card-stat" data-reveal><strong class="stat-num lime-text" data-count="7">7</strong><span data-i18n="stat1">experiencias profesionales</span></article>
+        <article class="card glow card-stat" data-reveal><strong class="stat-num lime-text" data-count="8">8</strong><span data-i18n="stat1">experiencias profesionales</span></article>
         <article class="card glow card-stat" data-reveal><strong class="stat-num violet-text" data-count="2">2</strong><span data-i18n="stat2">productos propios en desarrollo</span></article>
-        <article class="card glow card-stat" data-reveal><strong class="stat-num violet-text" data-count="25">25</strong><span data-i18n="stat3">tecnologías en mis proyectos</span></article>
+        <article class="card glow card-stat" data-reveal><strong class="stat-num violet-text" data-count="32">32</strong><span data-i18n="stat3">tecnologías y herramientas</span></article>
         <article class="card glow card-stat" data-reveal><strong class="stat-num lime-text">2016</strong><span data-i18n="stat4">inicio de mi trayectoria</span></article>
+
+        <article class="card glow card-now" data-reveal>
+          <div class="now-copy">
+            <p class="card-label"><span class="pulse" aria-hidden="true"></span> <span data-i18n="nowLabel">Ahora mismo · Gerencia SAC</span></p>
+            <h3 data-i18n="nowTitle">Administro Active Directory y automaticé su vigilancia.</h3>
+            <p data-i18n="nowText">Cambios en el directorio e inicios de sesión indebidos llegan a Slack al instante. Antes se revisaban los registros a mano.</p>
+          </div>
+          <div class="now-feed" aria-hidden="true">
+            <p class="feed-item"><span class="feed-dot warn"></span><span data-i18n="feed1">Inicio de sesión indebido detectado</span></p>
+            <p class="feed-item"><span class="feed-dot info"></span><span data-i18n="feed2">Cambio en un grupo del directorio</span></p>
+            <p class="feed-item"><span class="feed-dot ok"></span><span data-i18n="feed3">Alerta enviada a Slack</span></p>
+          </div>
+        </article>
 
         <article class="card glow card-strength" data-reveal>
           <span class="icon-bubble violet" aria-hidden="true">01</span>
@@ -217,7 +230,14 @@
                 <p class="job-date" data-i18n="soltecDate">Mar — Sep 2026</p>
                 <h3 data-i18n="soltecRole">Programadora y analista de soporte</h3>
                 <p class="job-company">SOLTECJS</p>
-                <p data-i18n="soltecText">Desarrollo web con PHP y Laravel, soporte a usuarios y trabajo con bases de datos. Apliqué Python y Playwright en automatización y apoyé en las pruebas de facturación electrónica.</p>
+                <p data-i18n="soltecText">Apps de escritorio en C# y .NET 8 (Windows Forms, WebView2) y sistemas web con PHP y Laravel sobre SQL Server. Soporte a usuarios, automatización con Python y Playwright y pruebas de facturación electrónica.</p>
+              </li>
+              <li class="job tech job-now">
+                <span class="job-year" aria-hidden="true">2026</span>
+                <p class="job-date"><span data-i18n="gerenciaDate">Oct 2026 — Actualidad</span> <span class="now-chip"><span class="pulse" aria-hidden="true"></span><span data-i18n="nowChip">Actual</span></span></p>
+                <h3 data-i18n="gerenciaRole">Asistente de Archivo · funciones de sistemas y soporte</h3>
+                <p class="job-company">Gerencia SAC</p>
+                <p data-i18n="gerenciaText">Administro el Active Directory (altas, bajas, políticas de grupo y accesos), automaticé su monitoreo con alertas a Slack, implemento el sistema de asistencia por biometría y un proceso automático de notificaciones de WhatsApp.</p>
               </li>
               <li class="job job-next">
                 <span class="job-year" aria-hidden="true">¿?</span>
@@ -236,12 +256,31 @@
     <!-- ============ PROYECTOS ============ -->
     <section class="projects section wrap" id="proyectos" aria-labelledby="projects-title">
       <div class="section-head" data-reveal>
-        <p class="eyebrow"><span>03</span> <span data-i18n="projectsEyebrow">Proyectos propios</span></p>
+        <p class="eyebrow"><span>03</span> <span data-i18n="projectsEyebrow">Proyectos</span></p>
         <h2 id="projects-title" data-i18n-html="projectsTitle">Productos que <em>siguen creciendo.</em></h2>
-        <p class="section-lead" data-i18n="projectsIntro">Muestro el objetivo y el estado real de cada proyecto. Ambos continúan en desarrollo.</p>
+        <p class="section-lead" data-i18n="projectsIntro">Automatizaciones que ya funcionan en mi trabajo y productos propios que siguen en desarrollo. Muestro el estado real de cada uno.</p>
       </div>
 
       <div class="stack-cards">
+        <article class="project glow" data-reveal>
+          <div class="project-info">
+            <div class="project-meta"><span class="badge-live badge-done"><span class="pulse" aria-hidden="true"></span><span data-i18n="statusLive">En uso</span></span><span class="project-kind" data-i18n="adKind">Automatización · Gerencia SAC</span></div>
+            <h3 data-i18n="adTitle">Monitoreo de Active Directory</h3>
+            <p data-i18n="adText">Detecta cambios en el directorio e inicios de sesión indebidos y los notifica a Slack en el momento. Reemplazó la revisión manual de registros de eventos por alertas que se pueden atender de inmediato.</p>
+            <p class="project-focus"><span data-i18n="focusWord">Enfoque</span> <strong data-i18n="adFocus">Seguridad · accesos · alertas en tiempo real</strong></p>
+            <ul class="logo-row" data-logos="windows,ad,slack"></ul>
+          </div>
+          <div class="mock mock-slack" aria-hidden="true">
+            <div class="mock-bar"><i></i><i></i><i></i><span># alertas-ad</span></div>
+            <div class="slack-feed">
+              <div class="slack-msg"><span class="bot">AD</span><div><p><b>Monitor AD</b> <small>09:12</small></p><p class="alert warn" data-i18n="slack1">Inicio de sesión fallido repetido en una cuenta</p></div></div>
+              <div class="slack-msg"><span class="bot">AD</span><div><p><b>Monitor AD</b> <small>10:47</small></p><p class="alert info" data-i18n="slack2">Se modificó la membresía de un grupo</p></div></div>
+              <div class="slack-msg"><span class="bot">AD</span><div><p><b>Monitor AD</b> <small>11:03</small></p><p class="alert ok" data-i18n="slack3">Nueva cuenta de usuario creada</p></div></div>
+            </div>
+            <p class="mock-note" data-i18n="mockNote">Vista ilustrativa</p>
+          </div>
+        </article>
+
         <article class="project glow" data-reveal>
           <div class="project-info">
             <div class="project-meta"><span class="badge-live"><span class="pulse" aria-hidden="true"></span><span data-i18n="statusBuilding">En desarrollo</span></span><span class="project-kind" data-i18n="joseKind">Sistema de centro de atención</span></div>
@@ -292,11 +331,13 @@
       <div class="more" data-reveal>
         <h3 data-i18n="moreWorkTitle">Otros trabajos y práctica</h3>
         <ul class="more-list">
-          <li><a href="https://github.com/DinoDiana-98/devsecops-security-pipeline" target="_blank" rel="noopener noreferrer"><span class="more-n">01</span><span class="more-t"><strong data-i18n="pipelineTitle">Pipeline DevSecOps</strong><small data-i18n="pipelineType">Práctica de seguridad en CI/CD con GitHub Actions, Gitleaks, Bandit y Trivy.</small></span><span class="more-cta" data-i18n="viewRepository">Ver repositorio</span><span class="more-arrow" aria-hidden="true">↗</span></a></li>
-          <li><a href="https://dinodiana-98.github.io/facenf/" target="_blank" rel="noopener noreferrer"><span class="more-n">02</span><span class="more-t"><strong data-i18n="facultyTitle">Sitio de la Facultad de Enfermería</strong><small data-i18n="facultyType">Desarrollo web institucional durante mis prácticas en la UNT.</small></span><span class="more-cta" data-i18n="viewSite">Ver sitio</span><span class="more-arrow" aria-hidden="true">↗</span></a></li>
-          <li><div class="more-row"><span class="more-n">03</span><span class="more-t"><strong data-i18n="attendanceTitle">Aplicación móvil de asistencia</strong><small data-i18n="attendanceType">Solución con geolocalización desarrollada en Rolex Constructores SAC.</small></span><span class="more-cta muted" data-i18n="appliedWork">Experiencia aplicada</span></div></li>
-          <li><div class="more-row"><span class="more-n">04</span><span class="more-t"><strong data-i18n="owaspTitle">Laboratorio OWASP Top 10</strong><small data-i18n="owaspType">Práctica de análisis de vulnerabilidades y reporte técnico.</small></span><span class="more-cta muted" data-i18n="practice">Práctica</span></div></li>
-          <li><a href="https://www.tiktok.com/@cinapri.pq" target="_blank" rel="noopener noreferrer"><span class="more-n">05</span><span class="more-t"><strong>CINAPRI EDU</strong><small data-i18n="eduType">Contenido educativo sobre prevención de estafas y ciberhigiene.</small></span><span class="more-cta" data-i18n="viewChannel">Ver canal</span><span class="more-arrow" aria-hidden="true">↗</span></a></li>
+          <li><div class="more-row"><span class="more-n">01</span><span class="more-t"><strong data-i18n="bioTitle">Sistema de asistencia por biometría</strong><small data-i18n="bioType">Marcaciones, validaciones y reportes para el área de personal en Gerencia SAC.</small></span><span class="more-cta muted" data-i18n="appliedWork">Experiencia aplicada</span></div></li>
+          <li><div class="more-row"><span class="more-n">02</span><span class="more-t"><strong data-i18n="waTitle">Notificaciones automáticas de WhatsApp</strong><small data-i18n="waType">Proceso automático a mi cargo de punta a punta en Gerencia SAC.</small></span><span class="more-cta muted" data-i18n="appliedWork">Experiencia aplicada</span></div></li>
+          <li><a href="https://github.com/DinoDiana-98/devsecops-security-pipeline" target="_blank" rel="noopener noreferrer"><span class="more-n">03</span><span class="more-t"><strong data-i18n="pipelineTitle">Pipeline DevSecOps</strong><small data-i18n="pipelineType">Práctica de seguridad en CI/CD con GitHub Actions, Gitleaks, Bandit y Trivy.</small></span><span class="more-cta" data-i18n="viewRepository">Ver repositorio</span><span class="more-arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://dinodiana-98.github.io/facenf/" target="_blank" rel="noopener noreferrer"><span class="more-n">04</span><span class="more-t"><strong data-i18n="facultyTitle">Sitio de la Facultad de Enfermería</strong><small data-i18n="facultyType">Desarrollo web institucional durante mis prácticas en la UNT.</small></span><span class="more-cta" data-i18n="viewSite">Ver sitio</span><span class="more-arrow" aria-hidden="true">↗</span></a></li>
+          <li><div class="more-row"><span class="more-n">05</span><span class="more-t"><strong data-i18n="attendanceTitle">Aplicación móvil de asistencia</strong><small data-i18n="attendanceType">Solución con geolocalización desarrollada en Rolex Constructores SAC.</small></span><span class="more-cta muted" data-i18n="appliedWork">Experiencia aplicada</span></div></li>
+          <li><div class="more-row"><span class="more-n">06</span><span class="more-t"><strong data-i18n="owaspTitle">Laboratorio OWASP Top 10</strong><small data-i18n="owaspType">Práctica de análisis de vulnerabilidades y reporte técnico.</small></span><span class="more-cta muted" data-i18n="practice">Práctica</span></div></li>
+          <li><a href="https://www.tiktok.com/@cinapri.pq" target="_blank" rel="noopener noreferrer"><span class="more-n">07</span><span class="more-t"><strong>CINAPRI EDU</strong><small data-i18n="eduType">Contenido educativo sobre prevención de estafas y ciberhigiene.</small></span><span class="more-cta" data-i18n="viewChannel">Ver canal</span><span class="more-arrow" aria-hidden="true">↗</span></a></li>
         </ul>
       </div>
     </section>
