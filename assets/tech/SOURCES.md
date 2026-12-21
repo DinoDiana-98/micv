@@ -21,7 +21,10 @@ Revisión: 7 de octubre de 2026. Se compararon los SVG locales con los archivos 
 | .NET | `dotnet.svg` | [Devicon](https://github.com/devicons/devicon/blob/master/icons/dotnetcore/dotnetcore-original.svg) |
 | Slack | `slack.svg` | [Devicon](https://github.com/devicons/devicon/blob/master/icons/slack/slack-original.svg) |
 | Windows Server | `windows.svg` | [Devicon](https://github.com/devicons/devicon/blob/master/icons/windows11/windows11-original.svg) |
-| Active Directory, Windows Forms y WebView2 | iniciales AD, WF y WV | Etiquetas neutrales sin logotipo |
+| Java | `java.svg` | [Devicon](https://github.com/devicons/devicon/blob/master/icons/java/java-original.svg) |
+| Apache Tomcat | `tomcat.svg` | [Devicon](https://github.com/devicons/devicon/blob/master/icons/tomcat/tomcat-original.svg) |
+| Ubuntu Server | `ubuntu.svg` | [Devicon](https://github.com/devicons/devicon/blob/master/icons/ubuntu/ubuntu-original.svg) |
+| Active Directory, Windows Forms, WebView2 y Wazuh | iniciales AD, WF, WV y WZ | Etiquetas neutrales sin logotipo |
 | Blade | inicial B | Etiqueta neutral: no se atribuye a una marca independiente sin una fuente verificable |
 
 Las cifras de versión (PHP 8.3+, Laravel 13, Vite 7, Tailwind CSS 4 y PHPUnit 12) provienen de la información proporcionada para los proyectos, no del icono.

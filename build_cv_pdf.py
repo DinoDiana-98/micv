@@ -180,8 +180,9 @@ EXPERIENCE = {
     "tech": [
         ("OCT 2026 — ACTUALIDAD", ym(2026, 10), ym(2027, 1), "Hoy",
          "Asistente de Archivo · funciones de sistemas y soporte", "Gerencia SAC",
-         "Administro el Active Directory y automaticé su monitoreo con alertas a Slack. Implemento la "
-         "asistencia por biometría y notificaciones automáticas de WhatsApp."),
+         "Administro el Active Directory, implementé Wazuh para el monitoreo de seguridad y automaticé "
+         "alertas a Slack. Programo en Java sobre Apache Tomcat y administro el servidor Ubuntu donde corre. "
+         "Implemento la asistencia por biometría y notificaciones de WhatsApp."),
         ("MAR — SEP 2026", ym(2026, 3), ym(2026, 10), "SOLTECJS", "Programadora y analista de soporte", "SOLTECJS",
          "Apps de escritorio en C# y .NET 8 y sistemas web con PHP y Laravel sobre SQL Server. Soporte, "
          "automatización con Python y Playwright y pruebas de facturación electrónica."),
@@ -271,7 +272,7 @@ def hero(c):
     label(c, "Currículum vitae  ·  Trujillo, Perú", x, top - 44, ACCENT_LIGHT, 7)
     text(c, "Leidy Diana", x, top - 82, "Display", 34, WHITE)
     text(c, "Principe Quispe", x, top - 116, "Display", 34, ACCENT_LIGHT)
-    text(c, "DESARROLLO DE SOFTWARE  ·  SOPORTE TÉCNICO  ·  QA", x, top - 138, "Inter-SemiBold", 8.4,
+    text(c, "SISTEMAS Y SEGURIDAD  ·  SOPORTE TI  ·  DESARROLLO", x, top - 138, "Inter-SemiBold", 8.4,
          SIDE_TEXT, spacing=.5)
     para(c, "<i>Escucho para entender. Construyo para resolver.</i>",
          S(fontSize=9.5, leading=12, textColor=SIDE_MUTED), x, top - 146, 300)
@@ -290,7 +291,7 @@ def hero(c):
 
 def stats(c, y_top):
     items = [("8", "experiencias", "profesionales"), ("2", "productos propios", "en desarrollo"),
-             ("32", "tecnologías", "y herramientas"), ("2016", "inicio de mi", "trayectoria")]
+             ("36", "tecnologías", "y herramientas"), ("2016", "inicio de mi", "trayectoria")]
     gap = 8
     w = (W - 2 * M - 3 * gap) / 4
     h = 50
@@ -315,8 +316,9 @@ def stats(c, y_top):
 def profile(c, y):
     section(c, "Perfil", M, y, W - 2 * M)
     h = para(c, "Uno <b>la mirada de cliente y la técnica</b>: empecé en televentas, atención y prevención de fraude, "
-                "y hoy trabajo en <b>sistemas, soporte y desarrollo</b>: administro Active Directory y automaticé su "
-                "monitoreo con alertas a Slack. Desarrollo en C# y .NET 8, PHP y Laravel con SQL Server, y aplico "
+                "y hoy trabajo en <b>sistemas, seguridad y desarrollo</b>: administro Active Directory y servidores Ubuntu, "
+                "implementé Wazuh y automaticé alertas a Slack. Desarrollo en Java con Tomcat, C# y .NET 8, PHP y "
+                "Laravel con SQL Server, y aplico "
                 "Python y Playwright en automatización y pruebas. Combino escucha, orden y criterio técnico.",
              S(fontSize=8.9, leading=13), M, y - 9, W - 2 * M)
     return y - 9 - h - 16
@@ -423,8 +425,10 @@ STACK = [
     ("Tiempo real", ACCENT, [("echo", "Echo"), ("reverb", "Reverb"), ("pusher", "Pusher.js")]),
     ("Datos", TECH, [("mariadb", "MariaDB"), ("mysql", "MySQL"), ("sqlite", "SQLite"),
                      ("microsoftsqlserver", "SQL Server")]),
-    ("Escritorio y sistemas", TECH, [("csharp", "C#"), ("dotnet", ".NET 8"), ("windows", "Windows Server"),
-                                     (None, "Active Directory"), ("slack", "Slack")]),
+    ("Escritorio y backend", ACCENT, [("java", "Java"), ("tomcat", "Tomcat"), ("csharp", "C#"),
+                                      ("dotnet", ".NET 8")]),
+    ("Servidores y seguridad", TECH, [("ubuntu", "Ubuntu Server"), ("windows", "Windows Server"),
+                                      ("AD", "Active Directory"), ("WZ", "Wazuh"), ("slack", "Slack")]),
     ("QA, automatización y DevOps", TECH, [("python", "Python"), ("playwright", "Playwright"), ("phpunit", "PHPUnit"),
                                           ("docker", "Docker"), ("compose", "Compose"),
                                           ("githubactions", "Actions"), ("git", "Git"),
@@ -451,7 +455,7 @@ def stack(c, y):
     x = M
     row_y = y
     # Distribución: fila 1 = Desarrollo web + Tiempo real, fila 2 = Datos + QA/DevOps
-    rows = [[STACK[0], STACK[2]], [STACK[1], STACK[4]], [STACK[3]]]
+    rows = [[STACK[0], STACK[2]], [STACK[1], STACK[5]], [STACK[3], STACK[4]]]
     for row in rows:
         x = M
         for title, color, items in row:
@@ -470,8 +474,8 @@ def stack(c, y):
                 c.setStrokeColor(LINE)
                 c.setLineWidth(.6)
                 c.roundRect(tx, ty, tile, tile, 7, stroke=1, fill=1)
-                if key is None:  # sin logotipo oficial: iniciales
-                    text(c, "AD", tx + tile / 2, ty + tile / 2 - 3.5, "Inter-Bold", 10, INK, "center")
+                if key.isupper():  # sin logotipo oficial: iniciales
+                    text(c, key, tx + tile / 2, ty + tile / 2 - 3.5, "Inter-Bold", 10, INK, "center")
                 elif key == "phpunit":
                     logo(c, key, tx + 3, ty + 3, tile - 6)
                 else:
@@ -543,7 +547,7 @@ def strengths(c, y):
              ("02", "Seguimiento con criterio", INK,
               "Verifiqué ventas y solicitudes, reporté indicios de fraude y escalé incidencias."),
              ("03", "Comprensión técnica", TECH,
-              "Combino soporte, desarrollo y QA para entender a las personas y a sus sistemas.")]
+              "Combino soporte, desarrollo y seguridad para entender a las personas y a sus sistemas.")]
     gap = 10
     w = (W - 2 * M - 2 * gap) / 3
     h = 74
@@ -563,8 +567,10 @@ def strengths(c, y):
 def other_work(c, y):
     section(c, "Otros trabajos y práctica", M, y, W - 2 * M)
     entries = [
-        ("Monitoreo de Active Directory", "Alertas a Slack ante cambios e inicios de sesión indebidos (Gerencia SAC).",
+        ("Wazuh y monitoreo de AD", "Eventos de seguridad, cambios y accesos indebidos con alertas a Slack (Gerencia SAC).",
          "En uso", None),
+        ("Java en Tomcat sobre Ubuntu", "Desarrollo y administración del servidor y del servicio (Gerencia SAC).",
+         "Experiencia aplicada", None),
         ("Asistencia por biometría", "Marcaciones, validaciones y reportes para personal (Gerencia SAC).",
          "Experiencia aplicada", None),
         ("Notificaciones de WhatsApp", "Proceso automático a mi cargo de punta a punta (Gerencia SAC).",
@@ -592,7 +598,7 @@ def other_work(c, y):
             c.setStrokeColor(LINE)
             c.setLineWidth(.5)
             c.line(M, yy - 7, W - M, yy - 7)
-        yy -= 18
+        yy -= 15.5
     return yy - 8
 
 
