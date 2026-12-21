@@ -33,3 +33,18 @@ python build_cv_pdf.py
 ```
 
 La fuente Inter (licencia SIL OFL, ver `assets/fonts/Inter-LICENSE.txt`) se incluye en `assets/fonts`, así que el PDF se ve igual en cualquier sistema.
+
+Los logos del PDF están en `assets/tech/png`: son copias en PNG de los SVG de `assets/tech` (mismas fuentes y licencias).
+
+## Diseño de la web
+
+Modo oscuro con paleta noche (`#07090f`), verde lima (`#c6f432`) para tecnología y calidad, violeta (`#8b7cff`) para clientes y operación, y cian (`#3de0d0`) como acento. Secciones:
+
+- **Portada**: nombre en tipografía gigante con animación por letras, palabra rotativa, retrato con inclinación 3D al mover el cursor y fondo de aurora.
+- **Cinta de tecnologías** con los logos en movimiento continuo.
+- **Sobre mí** en cuadrícula *bento*, con cifras animadas.
+- **Trayectoria** con desplazamiento horizontal al hacer scroll (en móvil y con movimiento reducido se muestra en vertical).
+- **Proyectos** con vistas ilustrativas de José y NISSI.
+- **Contacto** con título gigante y accesos directos.
+
+Fuentes: Space Grotesk, Inter y JetBrains Mono (licencia SIL OFL, en `assets/fonts/web`). La preferencia del sistema de reducir movimiento desactiva las animaciones.
