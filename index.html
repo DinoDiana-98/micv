@@ -9,8 +9,8 @@
   <title>Leidy Diana Principe Quispe · Cinapri</title>
   <link rel="icon" href="favicon.ico" type="image/x-icon">
   <link rel="preload" as="image" href="img1.jpeg" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=20261007-waves-console">
-  <script src="script.js?v=20261007-waves-console" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261221-infografia">
+  <script src="script.js?v=20261221-infografia" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Saltar al contenido</a>
@@ -51,6 +51,15 @@
       </figure>
     </section>
 
+    <section class="stats-band" aria-label="Datos destacados">
+      <div class="container stats-grid">
+        <div class="stat"><strong class="stat-number" data-count="7">7</strong><span data-i18n="stat1">experiencias profesionales</span></div>
+        <div class="stat stat-tech"><strong class="stat-number" data-count="2">2</strong><span data-i18n="stat2">productos propios en desarrollo</span></div>
+        <div class="stat"><strong class="stat-number" data-count="25">25</strong><span data-i18n="stat3">tecnologías en mis proyectos</span></div>
+        <div class="stat stat-tech"><strong class="stat-number">2016</strong><span data-i18n="stat4">inicio de mi trayectoria</span></div>
+      </div>
+    </section>
+
     <section class="profile-section section-space" id="perfil" aria-labelledby="profile-title">
       <div class="container">
         <div class="section-heading">
@@ -71,22 +80,32 @@
           <p class="section-number" data-i18n="experienceIndex">02 / EXPERIENCIA</p>
           <div><h2 id="experience-title" data-i18n="experienceTitle">De la conversación al producto.</h2><p class="section-lead" data-i18n="experienceIntro">He trabajado con clientes, operaciones y equipos técnicos. Cada etapa amplió mi forma de escuchar, hacer seguimiento y resolver.</p></div>
         </div>
+        <div class="journey" aria-labelledby="journey-title">
+          <div class="journey-top"><h3 id="journey-title" data-i18n="journeyTitle">Trayectoria 2016 — 2026</h3><p data-i18n="journeyHint">Toca una barra para ver ese trabajo.</p></div>
+          <div class="journey-scroll">
+            <div class="journey-chart">
+              <div class="journey-lane journey-people"><span class="journey-lane-name" data-i18n="peopleTitle">Clientes y operación</span><div class="journey-track"><button class="journey-bar" type="button" style="--from:2016.917;--to:2017.75" data-target="exp-teleatento" aria-label="Teleatento, diciembre 2016 a septiembre 2017"><span>Teleatento</span></button><button class="journey-bar" type="button" style="--from:2019.667;--to:2020.083" data-target="exp-tgestiona" aria-label="Tgestiona, septiembre 2019 a febrero 2020"><span>Tgestiona</span></button><button class="journey-bar" type="button" style="--from:2020.083;--to:2021.167" data-target="exp-tis" aria-label="TIS, febrero 2020 a febrero 2021"><span>TIS</span></button></div></div>
+              <div class="journey-lane journey-tech"><span class="journey-lane-name" data-i18n="techTitle">Tecnología y calidad</span><div class="journey-track"><button class="journey-bar" type="button" style="--from:2022.417;--to:2023.167" data-target="exp-unt" aria-label="UNT, junio 2022 a febrero 2023"><span>UNT</span></button><button class="journey-bar" type="button" style="--from:2023.5;--to:2023.833" data-target="exp-arqkon" aria-label="Arqkon, julio a octubre 2023"><span>Arqkon</span></button><button class="journey-bar" type="button" style="--from:2023.833;--to:2025.083" data-target="exp-rolex" aria-label="Rolex Constructores, noviembre 2023 a enero 2025"><span>Rolex</span></button><button class="journey-bar" type="button" style="--from:2026.167;--to:2026.75" data-target="exp-soltecjs" aria-label="SOLTECJS, marzo a septiembre 2026"><span>SOLTECJS</span></button></div></div>
+              <div class="journey-axis" aria-hidden="true"><span></span><div class="journey-years"><span>2016</span><span>2017</span><span>2018</span><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div></div>
+            </div>
+          </div>
+        </div>
         <div class="experience-grid">
           <section class="experience-lane" aria-labelledby="people-title">
             <div class="lane-heading"><span class="lane-icon" aria-hidden="true">↗</span><div><h3 id="people-title" data-i18n="peopleTitle">Clientes y operación</h3><p data-i18n="peopleIntro">Ventas, atención, verificación y prevención.</p></div></div>
-            <article class="experience-item">
+            <article class="experience-item" id="exp-tis">
               <p class="experience-date" data-i18n="tisDate">FEB 2020 — FEB 2021</p>
               <h4 data-i18n="tisRole">Técnico en monitoreo de fraude</h4>
               <p class="experience-company">Telefónica Ingeniería de Seguridad · TIS</p>
               <p data-i18n="tisText">En la Jefatura de Prevención verifiqué solicitudes y ventas, detecté errores e indicios de fraude y reporté hallazgos para proteger a clientes y empresa.</p>
             </article>
-            <article class="experience-item">
+            <article class="experience-item" id="exp-tgestiona">
               <p class="experience-date" data-i18n="tgestionaDate">SEP 2019 — FEB 2020</p>
               <h4 data-i18n="tgestionaRole">Digitadora</h4>
               <p class="experience-company">Tgestiona · Movistar Te Ayuda</p>
               <p data-i18n="tgestionaText">Operé aplicaciones de servicios móviles y fijos, como Atis, CMS y Gestel, y escalé incidencias masivas.</p>
             </article>
-            <article class="experience-item">
+            <article class="experience-item" id="exp-teleatento">
               <p class="experience-date" data-i18n="teleatentoDate">DIC 2016 — SEP 2017</p>
               <h4 data-i18n="teleatentoRole">Asesora de ventas y back office</h4>
               <p class="experience-company">Teleatento · Movistar</p>
@@ -94,27 +113,27 @@
             </article>
           </section>
 
-          <section class="experience-lane" aria-labelledby="tech-title">
+          <section class="experience-lane lane-tech" aria-labelledby="tech-title">
             <div class="lane-heading"><span class="lane-icon" aria-hidden="true">⌘</span><div><h3 id="tech-title" data-i18n="techTitle">Tecnología y calidad</h3><p data-i18n="techIntro">Desarrollo, soporte, QA y diseño técnico.</p></div></div>
-            <article class="experience-item">
+            <article class="experience-item" id="exp-soltecjs">
               <p class="experience-date" data-i18n="soltecDate">MAR — SEP 2026</p>
               <h4 data-i18n="soltecRole">Programadora y analista de soporte</h4>
               <p class="experience-company">SOLTECJS</p>
               <p data-i18n="soltecText">Desarrollo web con PHP y Laravel, soporte a usuarios y trabajo con bases de datos. Apliqué Python y Playwright en automatización y apoyé en las pruebas de facturación electrónica.</p>
             </article>
-            <article class="experience-item">
+            <article class="experience-item" id="exp-rolex">
               <p class="experience-date" data-i18n="rolexDate">NOV 2023 — ENE 2025</p>
               <h4 data-i18n="rolexRole">Desarrolladora de software y soporte tecnológico</h4>
               <p class="experience-company">Rolex Constructores SAC</p>
               <p data-i18n="rolexText">Implementé soluciones y brindé soporte tecnológico; desarrollé una aplicación móvil con geolocalización para el control de asistencia.</p>
             </article>
-            <article class="experience-item">
+            <article class="experience-item" id="exp-arqkon">
               <p class="experience-date" data-i18n="arqkonDate">JUL — OCT 2023</p>
               <h4 data-i18n="arqkonRole">Diseñadora BIM</h4>
               <p class="experience-company">Arqkon</p>
               <p data-i18n="arqkonText">Diseñé planos para colegios del Bicentenario siguiendo estándares BIM internacionales.</p>
             </article>
-            <article class="experience-item">
+            <article class="experience-item" id="exp-unt">
               <p class="experience-date" data-i18n="untDate">JUN 2022 — FEB 2023</p>
               <h4 data-i18n="untRole">Prácticas preprofesionales de desarrollo web</h4>
               <p class="experience-company">Universidad Nacional de Trujillo · Facultad de Enfermería</p>

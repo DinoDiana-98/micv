@@ -89,6 +89,12 @@ const english = {
   viewChannel: "View channel",
   contactIndex: "04 / CONTACT",
   contactTitle: "Let's talk.",
+  stat1: "professional roles",
+  stat2: "own products in development",
+  stat3: "technologies in my projects",
+  stat4: "start of my career",
+  journeyTitle: "Career path 2016 — 2026",
+  journeyHint: "Tap a bar to see that role.",
   contactText: "I'm interested in prospecting, customer service, and digital projects. If my profile fits your team, I'd be glad to have a conversation."
 };
 
@@ -178,7 +184,7 @@ document.querySelectorAll(".tech-token img").forEach((image) => {
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 if (!reducedMotion.matches && "IntersectionObserver" in window) {
   const revealTargets = document.querySelectorAll(
-    ".section-heading, .strength, .lane-heading, .experience-item, .qa-inner > *, .project-card, .more-work-heading, .work-row, .contact-inner > *"
+    ".section-heading, .stat, .journey, .strength, .lane-heading, .experience-item, .qa-inner > *, .project-card, .more-work-heading, .work-row, .contact-inner > *"
   );
   const revealObserver = new IntersectionObserver((entries) => {
     for (const entry of entries) {
@@ -413,3 +419,39 @@ window.addEventListener("resize", queueActiveNavigation);
 window.addEventListener("hashchange", queueActiveNavigation);
 window.addEventListener("load", queueActiveNavigation);
 queueActiveNavigation();
+
+// Cifras animadas
+const statNumbers = document.querySelectorAll(".stat-number[data-count]");
+if (!reducedMotion.matches && "IntersectionObserver" in window) {
+  const countObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      countObserver.unobserve(entry.target);
+      const target = Number(entry.target.dataset.count);
+      const start = performance.now();
+      const tick = (now) => {
+        const progress = Math.min((now - start) / 1100, 1);
+        entry.target.textContent = String(Math.round(target * (1 - Math.pow(1 - progress, 3))));
+        if (progress < 1) requestAnimationFrame(tick);
+      };
+      entry.target.textContent = "0";
+      requestAnimationFrame(tick);
+    }
+  }, { threshold: 0.6 });
+  statNumbers.forEach((number) => countObserver.observe(number));
+}
+
+// Gráfico de trayectoria: cada barra lleva a su experiencia
+document.querySelectorAll(".journey-bar").forEach((bar) => {
+  const item = document.getElementById(bar.dataset.target);
+  if (!item) return;
+  const setLinked = (on) => item.classList.toggle("is-linked", on);
+  bar.addEventListener("mouseenter", () => setLinked(true));
+  bar.addEventListener("mouseleave", () => setLinked(false));
+  bar.addEventListener("click", () => {
+    item.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "center" });
+    item.classList.remove("is-highlighted");
+    void item.offsetWidth;
+    item.classList.add("is-highlighted");
+  });
+});
