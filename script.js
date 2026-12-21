@@ -11,6 +11,8 @@ const english = {
   heroFocus: "I'm interested in prospecting and following up on technology services, combining listening, organization, and technical judgment.",
   heroCta1: "Explore my experience",
   heroCta2: "Let's talk",
+  heroCv: "Download CV (Spanish)",
+  contactCv: "CV in PDF (Spanish)",
   heroAvailable: "OPEN TO OPPORTUNITIES",
   heroCaption: "I connect people and technology to solve problems.",
   profileIndex: "01 / PROFILE",
