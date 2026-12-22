@@ -17,13 +17,12 @@ from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import (Image, KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table,
+from reportlab.platypus import (KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table,
                                 TableStyle)
 from reportlab.platypus.flowables import HRFlowable
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "output" / "pdf" / "CV_Leidy_Diana_Principe_Quispe.pdf"
-PHOTO = ROOT / "img1.jpeg"
 FONTS = ROOT / "assets" / "fonts"
 W, H = A4
 MX, MY = 36, 30  # márgenes
@@ -155,15 +154,10 @@ def header():
     contacto = " · ".join(["Trujillo, Perú", PHONE, link(f"mailto:{EMAIL}", EMAIL)])
     enlaces = " · ".join([link(LINKEDIN, "LinkedIn"), link(GITHUB, "GitHub"),
                           link(WEB, "dinodiana-98.github.io/micv")])
-    left = [Paragraph("Leidy Diana Principe Quispe", NAME), Spacer(1, 2),
+    head = [Paragraph("Leidy Diana Principe Quispe", NAME), Spacer(1, 2),
             Paragraph("Sistemas y seguridad · Soporte TI · Desarrollo", TITLE), Spacer(1, 6),
             Paragraph(contacto, CONTACT), Paragraph(enlaces, CONTACT)]
-    size = 66
-    t = Table([[left, Image(str(PHOTO), size, size)]], colWidths=[CW - size - 6, size + 6])
-    t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("ALIGN", (1, 0), (1, 0), "RIGHT"),
-                           ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-                           ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0)]))
-    return [t, Spacer(1, 7), HRFlowable(width="100%", thickness=1.2, color=ACCENT, spaceAfter=0)]
+    return head + [Spacer(1, 9), HRFlowable(width="100%", thickness=1.2, color=ACCENT, spaceAfter=0)]
 
 
 def job(fechas, cargo, empresa, vinetas):
