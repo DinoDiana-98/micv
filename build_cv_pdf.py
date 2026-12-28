@@ -122,8 +122,9 @@ EXPERIENCIA = [
 
 # (estudios, institución, estado)
 FORMACION = [
-    ("Carrera técnica", "Instituto Nueva Esperanza", "Egresada"),
-    ("Ingeniería de Software", "Universidad Tecnológica del Perú (UTP)", "Estudios hasta el 5.º ciclo · desde 2017"),
+    ("Arquitectura de Plataformas y Servicios de TI", "Instituto Superior Tecnológico Nueva Esperanza",
+     "Egresada · 2022 – 2024"),
+    ("Ingeniería de Software", "Universidad Tecnológica del Perú (UTP)", "5 ciclos cursados · inicio en 2017"),
 ]
 
 PROYECTOS = [
