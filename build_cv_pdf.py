@@ -87,10 +87,8 @@ EXPERIENCIA = [
         "Administro Active Directory: altas y bajas de usuarios, políticas de grupo y accesos.",
         "Implementé Wazuh para el monitoreo de seguridad y automaticé alertas del Active Directory a Slack, "
         "en reemplazo de la revisión manual de registros.",
-        "Programo en Java sobre Apache Tomcat y administro el servidor Ubuntu donde corre la aplicación "
-        "(reinicios y arranque del servicio).",
-        "Implemento la asistencia por biometría y un proceso automático de notificaciones de WhatsApp, y "
-        "brindo soporte a usuarios.",
+        "Programo en Java sobre Apache Tomcat y administro el servidor Ubuntu donde corre la aplicación.",
+        "Implemento la asistencia por biometría y notificaciones automáticas de WhatsApp; soporte a usuarios.",
     ], False),
     ("Mar – Sep 2026", "Programadora y analista de soporte", "SOLTECJS", [
         "Desarrollé aplicaciones de escritorio en C# y .NET 8 (Windows Forms y WebView2).",
@@ -122,12 +120,17 @@ EXPERIENCIA = [
     ], True),
 ]
 
+# (estudios, institución, estado)
+FORMACION = [
+    ("Carrera técnica", "Instituto Nueva Esperanza", "Egresada"),
+    ("Ingeniería de Software", "Universidad Tecnológica del Perú (UTP)", "Estudios hasta el 5.º ciclo · desde 2017"),
+]
+
 PROYECTOS = [
     ("José", "en desarrollo",
-     "Sistema de centro de atención: solicitudes y tickets con trazabilidad, chat y actualizaciones en tiempo "
-     "real. PHP, Laravel, Reverb, MariaDB, Docker y PHPUnit."),
+     "Centro de atención con tickets, chat y tiempo real. Laravel, Reverb, MariaDB y Docker."),
     ("NISSI", "en desarrollo",
-     "Producto propio de gestión de servicios, citas y disponibilidad. PHP, Laravel, Tailwind CSS y MariaDB."),
+     "Gestión de servicios, citas y disponibilidad. Laravel, Tailwind CSS y MariaDB."),
     ("Pipeline DevSecOps", link("https://github.com/DinoDiana-98/devsecops-security-pipeline", "repositorio"),
      "Práctica de seguridad en CI/CD con GitHub Actions, Gitleaks, Bandit y Trivy."),
     ("Laboratorio OWASP Top 10", "práctica", "Análisis de vulnerabilidades y reporte técnico."),
@@ -201,6 +204,9 @@ def build():
     story += section("Perfil") + [Paragraph(PERFIL, S())]
     story += section("Experiencia")
     story += [job(f, c, e, v) for f, c, e, v, oculta in EXPERIENCIA if not oculta]
+    story += section("Formación")
+    story += [Paragraph(f"<b>{estudios}</b> · {inst} <font color='#6B7078'>· {estado}</font>", S(spaceAfter=2))
+              for estudios, inst, estado in FORMACION]
     story += section("Habilidades técnicas") + [skills_table()]
     story += section("Proyectos y práctica")
     story += [Paragraph(f"<b>{t}</b> <font color='#6B7078'>({estado})</font>: {d}", BULLET, bulletText="•")

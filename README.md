@@ -44,7 +44,7 @@ La web y el PDF muestran la trayectoria desde el monitoreo de fraude en TIS (202
 Diseño ágil, pensado primero para móvil: modo oscuro con paleta noche (`#07090f`), verde lima (`#c6f432`) y violeta (`#8b7cff`), sin animaciones pesadas. Secciones:
 
 - **Portada**: retrato, nombre, enfoque profesional, botones para descargar el CV o contactar y tres datos rápidos.
-- **Experiencia**: línea de tiempo vertical, del puesto actual al más antiguo.
+- **Experiencia**: línea de tiempo vertical, del puesto actual al más antiguo, y formación.
 - **Proyectos**: monitoreo de seguridad con Wazuh y Active Directory, José, NISSI y otros trabajos.
 - **Habilidades**: tecnologías agrupadas por área.
 - **Contacto**: correo, WhatsApp, LinkedIn y GitHub.

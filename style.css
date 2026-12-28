@@ -151,6 +151,17 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   color: var(--lime); background: rgb(198 244 50 / 10%); padding: 3px 9px; border-radius: 999px;
 }
 
+/* ---------- Formación ---------- */
+.sub-head { font-size: 1.2rem; margin: 36px 0 14px; }
+.edu-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.edu-list li {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+}
+.edu-list strong { display: block; }
+.edu-list span { color: var(--muted); font-size: .9rem; }
+.edu-list em { font-style: normal; font-size: .8rem; color: var(--lime); text-align: right; }
+
 /* ---------- Proyectos ---------- */
 .feature {
   display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: center;
@@ -258,7 +269,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .job-head { flex-direction: column; }
   .job-date { order: -1; }
   .feature { padding: 20px; }
-  .cards, .more-list, .skills { grid-template-columns: 1fr; }
+  .cards, .more-list, .skills, .edu-list { grid-template-columns: 1fr; }
   .contact { padding: 32px 20px; }
   .contact-actions .btn { flex: 1 1 calc(50% - 10px); justify-content: center; }
   .contact-actions .btn-lime { flex-basis: 100%; }
