@@ -20,13 +20,14 @@ const english = {
   nowChip: "Current",
   gerenciaDate: "Oct 2026 — Present",
   gerenciaRole: "Records Assistant · systems and support duties",
-  g1: "I manage Active Directory: user accounts, group policies, and access.",
+  g1: "I manage Active Directory: accounts and group policies. I found excessive permissions and reorganized them into groups based on each person's role.",
   g2: "I implemented Wazuh for security monitoring and automated Active Directory alerts to Slack, replacing manual log reviews.",
+  g5: "After an attack through remote desktop, server access moved to VPN only, and I set up alerts for data encryption.",
   g3: "I program in Java on Apache Tomcat and manage the Ubuntu server where the application runs.",
   g4: "I'm implementing biometric attendance and automated WhatsApp notifications, and I provide user support.",
   soltecDate: "Mar — Sep 2026",
   soltecRole: "Programmer and support analyst",
-  soltecText: "Desktop apps in C# and .NET 8 (Windows Forms, WebView2) and web systems with PHP and Laravel on SQL Server. User support, automation with Python and Playwright, and electronic invoicing testing.",
+  soltecText: "Desktop apps in C# and .NET 8 (Windows Forms, WebView2) and web systems with PHP and Laravel on SQL Server. User support, automation with Python and Playwright, and electronic invoicing testing, with task tracking in Jira.",
   rolexDate: "Nov 2023 — Jan 2025",
   rolexRole: "Software developer and technology support",
   rolexText: "I implemented solutions and provided technology support; I developed a mobile app with geolocation for attendance tracking.",
@@ -110,7 +111,7 @@ const TECH = {
   sqlserver: ["SQL Server", "microsoftsqlserver.svg"], mariadb: ["MariaDB", "mariadb.svg"], mysql: ["MySQL", "mysql.svg"],
   sqlite: ["SQLite", "sqlite.svg"], python: ["Python", "python.svg"], playwright: ["Playwright", "playwright.svg"],
   phpunit: ["PHPUnit", "phpunit.svg"], docker: ["Docker", "docker.svg"], githubactions: ["GitHub Actions", "githubactions.svg"],
-  git: ["Git", "git.svg"]
+  git: ["Git", "git.svg"], jira: ["Jira", null, "JI"]
 };
 const icon = (key, alt) => {
   const [name, file, glyph] = TECH[key];

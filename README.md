@@ -30,6 +30,12 @@ pip install reportlab
 python build_cv_pdf.py
 ```
 
+Para generar la versión enfocada en desarrollo .NET (pensada para Tgestiona, con desarrollo primero y la experiencia anterior en esa empresa visible), pasa `tgestiona` y, si quieres, la ruta de salida:
+
+```powershell
+python build_cv_pdf.py tgestiona
+```
+
 La fuente Inter (licencia SIL OFL, ver `assets/fonts/Inter-LICENSE.txt`) se incluye en `assets/fonts`, así que el PDF se ve igual en cualquier sistema.
 
 ## Experiencias ocultas

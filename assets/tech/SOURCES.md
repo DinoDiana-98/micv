@@ -18,6 +18,6 @@ Revisión: 7 de octubre de 2026. Se compararon los SVG locales con los archivos 
 | Java | `java.svg` | [Devicon](https://github.com/devicons/devicon/blob/master/icons/java/java-original.svg) |
 | Apache Tomcat | `tomcat.svg` | [Devicon](https://github.com/devicons/devicon/blob/master/icons/tomcat/tomcat-original.svg) |
 | Ubuntu Server | `ubuntu.svg` | [Devicon](https://github.com/devicons/devicon/blob/master/icons/ubuntu/ubuntu-original.svg) |
-| Active Directory y Wazuh | iniciales AD y WZ | Etiquetas neutrales sin logotipo |
+| Active Directory, Wazuh y Jira | iniciales AD, WZ y JI | Etiquetas neutrales sin logotipo |
 
 Las cifras de versión (PHP 8.3+, Laravel 13, Vite 7, Tailwind CSS 4 y PHPUnit 12) provienen de la información proporcionada para los proyectos, no del icono.
